@@ -8,13 +8,29 @@ Instead of storing sensitive identity documents or plaintext passwords on-chain,
 
 ## Architecture Overview
 
-```mermaid
-flowchart LR
-    U["Customer / Authority / Issuer\n(React 18 + Vite + MetaMask)"] -->|"1. Single EIP-191 sign\n& deterministic X25519 keypair"| U
-    U -->|"2a. Authenticated SIWE upload/read\n(optional Gateway :4000)"| G["Express SIWE + IPFS Proxy\n(server/)"]
-    G -->|"Pinned / Unpinned via API"| I["IPFS Node / Gateway\n(:5001 API, :8080 Gateway)"]
-    U -.->|"2b. Direct local IPFS fallback"| I
-    U -->|"3. Encrypted CIDs, consent TTL,\nverification queue & SHA-256 attestations"| S["KYCContract\n(BNB Smart Chain Testnet - Chain ID 97)"]
+```text
++-------------------------------------------------------------------+
+|               Customer / Authority / Issuer Browser               |
+|                  (React 18 + Vite + MetaMask)                     |
+|  1. Single EIP-191 signature -> deterministic X25519 keypair      |
+|  2. Local AES-256-GCM encryption & per-recipient NaCl wrapping    |
++-------+-------------------------+-------------------------+-------+
+        |                         |                         |
+        | 2a. SIWE Auth & Proxy   | 2b. Direct IPFS         | 3. Encrypted CIDs,
+        | (if API URL :4000 set)  | (default local mode)    |    Consent TTL,
+        v                         |                         |    Verification Queue &
++-------------------------------+ |                         |    SHA-256 Attestations
+| Express SIWE + IPFS Gateway   | |                         v
+|          (server/)            | |         +-------------------------------+
+|  EIP-4361 auth, rate limit,   | |         |          KYCContract          |
+|  GDPR unpin (DELETE /:cid)    | |         |  BNB Smart Chain Testnet (97) |
++---------------+---------------+ |         +-------------------------------+
+                |                 |
+                v                 v
++-------------------------------------------------------------------+
+|                   IPFS Node / Gateway (Kubo)                      |
+|               API :5001  |  Gateway :8080/ipfs/                   |
++-------------------------------------------------------------------+
 ```
 
 ### Core Security, Privacy & UI Features
