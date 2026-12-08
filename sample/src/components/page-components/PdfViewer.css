@@ -1,0 +1,40 @@
+.pdf-view-box {
+  text-align: center;
+  background: #070f22;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 10px;
+  padding: 12px 16px 16px;
+}
+
+.controls {
+  margin-bottom: 12px;
+}
+
+.pdf-canvas-scroll {
+  max-height: 62vh;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4px;
+}
+
+.pdf-container {
+  display: flex;
+  justify-content: center;
+  user-select: none;
+  max-width: 100%;
+}
+
+.pdf-container .react-pdf__Page__canvas {
+  max-width: 100%;
+  height: auto !important;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media print {
+  .pdf-view-box {
+    display: none;
+  }
+}
