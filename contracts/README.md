@@ -22,7 +22,7 @@ Smart contract suite for `KYCContract.sol` (Solidity `0.8.20`, OpenZeppelin Cont
   ```powershell
   npm run deploy:local
   ```
-- Deploy to BSC Testnet (and automatically write `REACT_APP_CONTRACT_ADDRESS` to `../sample/.env` / `.env.local` and sync the ABI to `../sample/src/components/contracts/ContractData.js`):
+- Deploy to BSC Testnet (and automatically write `REACT_APP_CONTRACT_ADDRESS` to `../frontend/.env` / `.env.local` and sync the ABI to `../frontend/src/components/contracts/ContractData.js`):
   ```powershell
   npm run deploy:bsc-testnet
   ```

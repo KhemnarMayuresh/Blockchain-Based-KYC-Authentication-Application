@@ -1,4 +1,4 @@
-# KYC Frontend (`sample/`)
+# KYC Frontend (`frontend/`)
 
 Vite 5 + React 18 + `ethers` v6 frontend for the Blockchain-Based KYC Authentication Platform, featuring a dark glassmorphism UI, client-side AES-256-GCM encryption, X25519 key wrapping, popup document previews, view-only PDF rendering, and Authority screen-photo deterrence watermarks.
 

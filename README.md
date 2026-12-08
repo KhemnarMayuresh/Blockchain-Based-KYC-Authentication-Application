@@ -55,8 +55,8 @@ KYC Application/
 ├── docker-compose.yml         # Containerized IPFS (Kubo) + SIWE/IPFS Gateway stack
 ├── contracts/                 # Hardhat project (Solidity 0.8.20, OpenZeppelin 5.x)
 │   ├── contracts/KYCContract.sol
-│   ├── scripts/deploy.js      # Deploys contract & updates sample/.env + ContractData ABI
-│   ├── scripts/sync-abi.js    # Syncs compiled ABI to sample/src/components/contracts/ContractData.js
+│   ├── scripts/deploy.js      # Deploys contract & updates frontend/.env + ContractData ABI
+│   ├── scripts/sync-abi.js    # Syncs compiled ABI to frontend/src/components/contracts/ContractData.js
 │   ├── test/KYCContract.test.js
 │   ├── hardhat.config.js
 │   └── package.json
@@ -68,7 +68,7 @@ KYC Application/
 │   ├── test/server.test.js    # Automated SIWE + proxy tests (node:test)
 │   ├── Dockerfile
 │   └── package.json
-└── sample/                    # Vite + React 18 + ethers v6 frontend
+└── frontend/                  # Vite + React 18 + ethers v6 frontend
     ├── index.html
     ├── vite.config.js
     ├── src/
@@ -230,8 +230,8 @@ npm start
 ```
 
 > **When is `server/` used?**
-> - When `REACT_APP_API_BASE_URL` in `sample/.env` is **empty** (default), the frontend talks **directly** to your local IPFS node (`localhost:5001` / `localhost:8080`) and login uses **1 MetaMask signature**.
-> - When `REACT_APP_API_BASE_URL=http://localhost:4000` is set, `sample/` uses `siweClient.js` to sign an EIP-4361 SIWE message on login (cached for 4 hours in `sessionStorage`) and routes all IPFS uploads, reads, and GDPR unpin (`DELETE`) calls through `server/`.
+> - When `REACT_APP_API_BASE_URL` in `frontend/.env` is **empty** (default), the frontend talks **directly** to your local IPFS node (`localhost:5001` / `localhost:8080`) and login uses **1 MetaMask signature**.
+> - When `REACT_APP_API_BASE_URL=http://localhost:4000` is set, `frontend/` uses `siweClient.js` to sign an EIP-4361 SIWE message on login (cached for 4 hours in `sessionStorage`) and routes all IPFS uploads, reads, and GDPR unpin (`DELETE`) calls through `server/`.
 
 ---
 
@@ -256,18 +256,18 @@ npm test
 npm run deploy:bsc-testnet
 ```
 
-> `deploy:bsc-testnet` automatically writes `REACT_APP_CONTRACT_ADDRESS` to `sample/.env` (or `sample/.env.local`) and syncs the ABI to `sample/src/components/contracts/ContractData.js`.
+> `deploy:bsc-testnet` automatically writes `REACT_APP_CONTRACT_ADDRESS` to `frontend/.env` (or `frontend/.env.local`) and syncs the ABI to `frontend/src/components/contracts/ContractData.js`.
 
 ---
 
-### Step 3: Start the React Frontend (`sample/`)
+### Step 3: Start the React Frontend (`frontend/`)
 
 ```powershell
-cd "d:\Z Drive\Project\KYC Application\sample"
+cd "d:\Z Drive\Project\KYC Application\frontend"
 npm install
 ```
 
-Check `sample/.env` (see `sample/.env.example`):
+Check `frontend/.env` (see `frontend/.env.example`):
 ```env
 REACT_APP_CONTRACT_ADDRESS=0xYourDeployedContractAddress
 REACT_APP_IPFS_HOST=localhost
@@ -294,7 +294,7 @@ npm run build
 ## Troubleshooting
 
 - **`The configured smart contract is outdated or incompatible`:**
-  Redeploy from `contracts/` (`npm run deploy:bsc-testnet`) so `sample/.env` points to the latest `KYCContract`, then restart `npm start` in `sample/`.
+  Redeploy from `contracts/` (`npm run deploy:bsc-testnet`) so `frontend/.env` points to the latest `KYCContract`, then restart `npm start` in `frontend/`.
 - **IPFS upload or preview fails:**
   Ensure IPFS is running on ports `5001` & `8080` (with CORS configured for `http://localhost:3000` if connecting directly, or set `REACT_APP_API_BASE_URL=http://localhost:4000` when using `server/`).
 - **Cannot decrypt a pending document in Governance / Issuer Portal:**

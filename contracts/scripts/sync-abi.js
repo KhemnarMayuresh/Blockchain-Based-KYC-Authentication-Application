@@ -7,7 +7,7 @@ const artifactPath = path.resolve(
 );
 const targetPath = path.resolve(
   __dirname,
-  "../../sample/src/components/contracts/ContractData.js"
+  "../../frontend/src/components/contracts/ContractData.js"
 );
 
 const artifact = JSON.parse(fs.readFileSync(artifactPath, "utf8"));

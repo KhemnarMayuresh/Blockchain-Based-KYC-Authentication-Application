@@ -3,13 +3,13 @@ const path = require("path");
 const hre = require("hardhat");
 
 function updateFrontendEnv(contractAddress) {
-  const sampleDir = path.resolve(__dirname, "../../sample");
+  const frontendDir = path.resolve(__dirname, "../../frontend");
   const candidates = [".env.local", ".env"]
-    .map((name) => path.join(sampleDir, name))
+    .map((name) => path.join(frontendDir, name))
     .filter((filePath) => fs.existsSync(filePath));
 
   if (candidates.length === 0) {
-    candidates.push(path.join(sampleDir, ".env"));
+    candidates.push(path.join(frontendDir, ".env"));
   }
 
   const line = `REACT_APP_CONTRACT_ADDRESS=${contractAddress}`;
@@ -59,7 +59,7 @@ async function main() {
   if (hre.network.name !== "hardhat") {
     updateFrontendEnv(deployedAddress);
     require("./sync-abi");
-    console.log("Restart `npm start` in ../sample so React loads the new address.");
+    console.log("Restart `npm start` in ../frontend so React loads the new address.");
   }
 }
 
